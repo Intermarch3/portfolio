@@ -1,7 +1,7 @@
 export const content = {
   en: {
     hero: {
-      title: "Lucas Leclerc",
+      title: "Portfolio | Lucas Leclerc",
       subtitle: "Blockchain Developer & President of PoC Innovation",
     },
     about: {
@@ -22,14 +22,14 @@ export const content = {
         {
           title: "Polyswap",
           description: "CoW Swap based conditional orders for Polymarket prediction markets.",
-          date: "2024",
+          date: "2025",
           tags: ["Polymarket", "CoW Swap", "Solidity"],
           link: "https://github.com/EthGlobalBangkok/polyswap-dapp",
         },
         {
           title: "SAIL",
           description: "No-Code DeFi Strategy Builder & Marketplace on Sui blockchain.",
-          date: "2024",
+          date: "2025",
           tags: ["Sui", "Move", "TypeScript"],
           link: "https://github.com/PoCInnovation/Sail",
         },
@@ -50,7 +50,7 @@ export const content = {
         {
           title: "AREA",
           description: "Automation platform connecting varied services (Action-Reaction workflow).",
-          date: "2024",
+          date: "2025",
           tags: ["TypeScript", "Docker", "REST API"],
           link: "https://github.com/ymehili/AREA",
         },
@@ -59,7 +59,7 @@ export const content = {
   },
   fr: {
     hero: {
-      title: "Lucas Leclerc",
+      title: "Portfolio | Lucas Leclerc",
       subtitle: "Développeur Blockchain & Président de PoC Innovation",
     },
     about: {
@@ -80,14 +80,14 @@ export const content = {
         {
           title: "Polyswap",
           description: "Ordres conditionnels basés sur CoW Swap pour les marchés prédictifs Polymarket.",
-          date: "2024",
+          date: "2025",
           tags: ["Polymarket", "CoW Swap", "Solidity"],
           link: "https://github.com/EthGlobalBangkok/polyswap-dapp",
         },
         {
           title: "SAIL",
           description: "Constructeur de stratégies DeFi No-Code & Marketplace sur Sui.",
-          date: "2024",
+          date: "2025",
           tags: ["Sui", "Move", "TypeScript"],
           link: "https://github.com/PoCInnovation/Sail",
         },
@@ -108,7 +108,7 @@ export const content = {
         {
           title: "AREA",
           description: "Plateforme d'automatisation connectant divers services (Workflow Action-Réaction).",
-          date: "2024",
+          date: "2025",
           tags: ["TypeScript", "Docker", "REST API"],
           link: "https://github.com/ymehili/AREA",
         },

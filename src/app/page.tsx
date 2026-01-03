@@ -1,6 +1,7 @@
 "use client";
 
-import { Github, Linkedin, Mail, ExternalLink } from "lucide-react";
+import { Mail, ExternalLink, Linkedin } from "lucide-react";
+import { siGithub, siX } from "simple-icons/icons";
 import { content } from "@/i18n/content";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -74,7 +75,9 @@ export default function Home() {
             className="link-card"
           >
             <div className="link-card-icon">
-              <Github size={20} />
+              <svg role="img" viewBox="0 0 24 24" fill="currentColor" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
+                <path d={siGithub.path} />
+              </svg>
             </div>
             <div className="link-card-content">
               <span className="link-card-title">GitHub</span>
@@ -95,6 +98,24 @@ export default function Home() {
             <div className="link-card-content">
               <span className="link-card-title">LinkedIn</span>
               <span className="link-card-url">linkedin.com/in/leclerclucas</span>
+            </div>
+            <ExternalLink size={16} style={{ marginLeft: "auto", color: "var(--foreground-secondary)" }} />
+          </a>
+
+          <a 
+            href="https://x.com/intermarch3" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="link-card"
+          >
+            <div className="link-card-icon">
+              <svg role="img" viewBox="0 0 24 24" fill="currentColor" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
+                <path d={siX.path} />
+              </svg>
+            </div>
+            <div className="link-card-content">
+              <span className="link-card-title">X (Twitter)</span>
+              <span className="link-card-url">x.com/intermarch3</span>
             </div>
             <ExternalLink size={16} style={{ marginLeft: "auto", color: "var(--foreground-secondary)" }} />
           </a>

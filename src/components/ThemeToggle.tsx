@@ -21,6 +21,18 @@ export default function ThemeToggle() {
     if (!mounted) return;
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
+
+    // Update Favicon
+    const faviconUrl = theme === "light" ? "/favicon_black.ico" : "/favicon_white.ico";
+    const link: HTMLLinkElement | null = document.querySelector("link[rel*='icon']");
+    if (link) {
+      link.href = faviconUrl;
+    } else {
+      const newLink = document.createElement("link");
+      newLink.rel = "icon";
+      newLink.href = faviconUrl;
+      document.head.appendChild(newLink);
+    }
   }, [theme, mounted]);
 
   const toggleTheme = () => {
