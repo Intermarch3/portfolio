@@ -1,66 +1,118 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { Github, Linkedin, Mail, ExternalLink } from "lucide-react";
+import { content } from "@/i18n/content";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Home() {
+  const { language, mounted } = useLanguage();
+  const t = content[language];
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
+    <div style={{ paddingTop: "8rem", paddingBottom: "4rem", opacity: mounted ? 1 : 0, transition: "opacity 0.3s ease" }}>
+      <header className="section animate-in" style={{ animationDelay: "0ms" }}>
+        <h1 className="h1">{t.hero.title}</h1>
+        <p className="subtitle">{t.hero.subtitle}</p>
+      </header>
+
+      <section className="section animate-in" style={{ animationDelay: "100ms" }}>
+        <h2 style={{ fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--foreground-secondary)", marginBottom: "1rem" }}>
+          {t.about.title}
+        </h2>
+        <div className="prose">
+          <p style={{ marginBottom: "1rem" }}>
+            {t.about.p1}
+          </p>
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            {t.about.p2_start} 
+            <a href="https://poc-innovation.fr/" target="_blank" rel="noopener noreferrer" style={{textDecoration: "underline", textDecorationColor: "var(--accent)"}}>
+              {t.about.p2_link}
+            </a>
+            {t.about.p2_end}
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      <section className="section animate-in" style={{ animationDelay: "200ms" }}>
+        <h2 style={{ fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--foreground-secondary)", marginBottom: "1rem" }}>
+          {t.projects.title}
+        </h2>
+        <div className="project-grid">
+          {t.projects.items.map((project, index) => (
+            <a 
+              key={index}
+              href={project.link}
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="project-card"
+            >
+              <div className="project-header">
+                <span className="project-title">{project.title}</span>
+                <span className="project-date">{project.date}</span>
+              </div>
+              <p className="project-description">{project.description}</p>
+              <div className="project-tags">
+                {project.tags.map((tag, i) => (
+                  <span key={i} className="tag">{tag}</span>
+                ))}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="section animate-in" style={{ animationDelay: "300ms" }}>
+        <h2 style={{ fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--foreground-secondary)", marginBottom: "1rem" }}>
+          {t.interact.title}
+        </h2>
+        
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+          <a 
+            href="https://github.com/Intermarch3" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="link-card"
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+            <div className="link-card-icon">
+              <Github size={20} />
+            </div>
+            <div className="link-card-content">
+              <span className="link-card-title">GitHub</span>
+              <span className="link-card-url">github.com/Intermarch3</span>
+            </div>
+            <ExternalLink size={16} style={{ marginLeft: "auto", color: "var(--foreground-secondary)" }} />
           </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          <a 
+            href="https://www.linkedin.com/in/leclerclucas" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="link-card"
           >
-            Documentation
+            <div className="link-card-icon">
+              <Linkedin size={20} />
+            </div>
+            <div className="link-card-content">
+              <span className="link-card-title">LinkedIn</span>
+              <span className="link-card-url">linkedin.com/in/leclerclucas</span>
+            </div>
+            <ExternalLink size={16} style={{ marginLeft: "auto", color: "var(--foreground-secondary)" }} />
+          </a>
+
+          <a 
+            href="mailto:lucas.leclerc@epitech.eu" 
+            className="link-card"
+          >
+            <div className="link-card-icon">
+              <Mail size={20} />
+            </div>
+            <div className="link-card-content">
+              <span className="link-card-title">{t.interact.email}</span>
+              <span className="link-card-url">{t.interact.emailText}</span>
+            </div>
           </a>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
