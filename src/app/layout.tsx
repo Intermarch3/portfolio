@@ -10,10 +10,6 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Lucas Leclerc | Portfolio",
   description: "Blockchain Developer & President of PoC Innovation",
-  icons: [
-    { rel: "icon", url: "/favicon_black.ico", media: "(prefers-color-scheme: light)" },
-    { rel: "icon", url: "/favicon_white.ico", media: "(prefers-color-scheme: dark)" },
-  ],
 };
 
 export const viewport: Viewport = {
