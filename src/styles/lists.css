@@ -1,0 +1,382 @@
+/* Lists on the home page and the footer (see LedgerMotion.tsx). */
+
+/* ------------------------------------------------------------------ lists */
+
+.sheet {
+  position: relative;
+  z-index: 1;
+}
+
+.ledger {
+  --row-pad: 10px;
+  /* fixed last column so every row (and the head) shares the same grid */
+  --cols: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 5.5rem;
+  position: relative;
+  padding: 0 var(--gutter) 4rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 20px;
+  scroll-margin-top: 2rem;
+}
+
+.ledger + .ledger {
+  padding-top: 5rem;
+}
+
+.ledger__head {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: end;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ledger__title {
+  margin: 0;
+  color: var(--ink);
+  font: inherit;
+}
+
+.ledger__count {
+  margin-left: 0.5em;
+  color: var(--muted);
+}
+
+.ledger__end {
+  text-align: right;
+}
+
+.item {
+  position: relative;
+}
+
+.item::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1.5px;
+  background: var(--rule);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  transition: transform 1.5s var(--ease-row) 0.2s;
+}
+
+.item.is-in::after {
+  transform: none;
+}
+
+.row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--cols);
+  width: 100%;
+  padding: var(--row-pad) 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cell {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  clip-path: inset(0);
+  isolation: isolate;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition:
+    color 0.2s,
+    padding 0.3s;
+}
+
+.cell--end {
+  text-align: right;
+}
+
+.cell__text {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.6s var(--ease-row) calc(var(--i, 0) * 80ms);
+}
+
+.item.is-in .cell__text {
+  transform: none;
+}
+
+.row__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  background: var(--ink);
+  transform: translateY(var(--from, -100%));
+}
+
+@media (hover: hover) {
+  .row__bg {
+    display: block;
+  }
+  .row.is-hovering .row__bg {
+    transform: none;
+    transition: transform 0.25s var(--ease-row);
+  }
+  .row.is-leaving .row__bg {
+    transition: transform 0.25s var(--ease-row);
+  }
+  .row.is-hovering .cell {
+    color: var(--bg);
+  }
+  .row.is-hovering .row__bg + .cell {
+    padding-left: 0.9rem;
+  }
+  .row.is-hovering .cell--end {
+    padding-right: 0.9rem;
+  }
+}
+
+/* The open row stays filled, so you always know which one you are reading. */
+.item.is-open .row__bg {
+  display: block;
+  transform: none;
+}
+
+.item.is-open .row .cell {
+  color: var(--bg);
+}
+
+.item.is-open .row__bg + .cell {
+  padding-left: 0.9rem;
+}
+
+.item.is-open .row .cell--end {
+  padding-right: 0.9rem;
+}
+
+.item__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-row);
+}
+
+.item.is-open .item__body {
+  grid-template-rows: 1fr;
+}
+
+.item__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.item__desc {
+  max-width: 32em;
+  margin: 0;
+  padding-top: 1em;
+  font-size: 1.8rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 1.4rem 0 0;
+  padding-bottom: 2rem;
+}
+
+.item__meta span {
+  color: var(--muted);
+}
+
+.item__meta a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.item__meta a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.item__desc:last-child {
+  padding-bottom: 2rem;
+}
+
+.item__images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  padding: 0.5rem 0 2rem;
+}
+
+.item__images--1 img {
+  grid-column: span 2;
+}
+
+.item__images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  background: var(--surface);
+}
+
+/* Floating preview that trails the pointer over the experience list. */
+.preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.preview__frame {
+  position: absolute;
+  top: 0;
+  left: 1.75rem;
+  width: clamp(14rem, 21vw, 22rem);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface);
+  transform: translateY(-50%) scale(0);
+  transform-origin: 0 50%;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.preview.is-visible .preview__frame {
+  transform: translateY(-50%) scale(1);
+}
+
+.preview__track {
+  height: 100%;
+  transition: transform 0.65s var(--ease-out);
+}
+
+.preview__slide {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.preview__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.preview__slide span {
+  font-family: var(--serif);
+  font-size: 2rem;
+  text-transform: uppercase;
+}
+
+@media (hover: none), (width < 800px) {
+  .preview {
+    display: none;
+  }
+}
+
+/* Contact rows are plain links that share the list styling. */
+.ledger--contact {
+  padding-bottom: 2rem;
+}
+
+.cell--handle {
+  text-transform: none;
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.colophon {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 3rem var(--gutter) var(--gutter);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+
+.colophon.is-in {
+  opacity: 1;
+}
+
+.colophon a {
+  text-decoration: none;
+}
+
+.colophon a:hover {
+  color: var(--ink);
+}
+
+@media (width <= 760px) {
+  .ledger {
+    --cols: minmax(0, 1fr) 5rem;
+  }
+  .ledger__wide,
+  .ledger__spacer {
+    display: none;
+  }
+  .ledger--contact {
+    --cols: minmax(0, 0.8fr) minmax(0, 1.6fr) 2rem;
+  }
+  .item__desc {
+    padding-top: 1.5rem;
+    font-size: 1.35rem;
+  }
+  .item__images {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .item__images--1 img {
+    grid-column: auto;
+  }
+  .colophon__mid {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell__text {
+    transform: none !important;
+    transition: none !important;
+  }
+  .item::after {
+    transform: none;
+    transition: none;
+  }
+  .item__body,
+  .row__bg,
+  .preview__frame,
+  .preview__track {
+    transition: none !important;
+  }
+  .colophon {
+    opacity: 1;
+    transition: none;
+  }
+}

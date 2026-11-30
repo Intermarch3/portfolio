@@ -1,0 +1,405 @@
+/* A post's rendered README (see src/lib/markdown.ts). */
+
+/* ---------------------------------------------------------------- prose */
+
+.prose {
+  /* monochrome code colours, through Shiki's css-variables theme */
+  --code-foreground: light-dark(#2a2a2a, #dadada);
+  --code-background: transparent;
+  --code-token-keyword: var(--ink);
+  --code-token-function: var(--ink);
+  --code-token-constant: var(--ink);
+  --code-token-parameter: light-dark(#3d3d3d, #c8c8c8);
+  --code-token-string: light-dark(#666, #a6a6a6);
+  --code-token-string-expression: light-dark(#666, #a6a6a6);
+  --code-token-comment: light-dark(#8d8d8d, #7a7a7a);
+  --code-token-punctuation: light-dark(#8d8d8d, #7a7a7a);
+  --code-token-link: var(--ink);
+  --code-token-inserted: var(--ink);
+  --code-token-deleted: var(--muted);
+  --code-token-changed: var(--ink);
+  grid-column: 2 / span 2;
+  min-width: 0;
+  max-width: 40rem;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  letter-spacing: -0.003em;
+  text-wrap: pretty;
+}
+
+.prose > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.prose > * + * {
+  margin-top: 1.15em;
+}
+
+/* The opening paragraph reads like the list descriptions on the index. */
+.prose > p:first-child {
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  clear: both;
+  scroll-margin-top: 2.5rem;
+  font-weight: 400;
+}
+
+.prose :is(h1, h2) {
+  margin-top: 2.4em;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.prose h1 {
+  font-size: clamp(2.4rem, 3.8vw, 3.5rem);
+}
+
+.prose h3 {
+  margin-top: 2em;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.prose :is(h4, h5, h6) {
+  margin-top: 2em;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: 0.7em;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s;
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.32em;
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.8em;
+}
+
+.prose kbd {
+  padding: 0.05em 0.35em;
+  border: 1.5px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.78em;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.6em;
+}
+
+.prose li + li,
+.prose li > :is(ul, ol) {
+  margin-top: 0.45em;
+}
+
+.prose ul {
+  list-style: none;
+}
+
+.prose ul > li {
+  position: relative;
+}
+
+/* square bullets, the same pixel as the ornaments */
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: -1.15em;
+  width: 0.36em;
+  height: 0.36em;
+  background: currentColor;
+}
+
+.prose ol {
+  list-style: decimal-leading-zero;
+}
+
+.prose ol > li::marker {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78em;
+}
+
+.prose .contains-task-list {
+  padding-left: 0;
+}
+
+.prose .task-list-item::before {
+  display: none;
+}
+
+.prose .task-list-item input {
+  appearance: none;
+  width: 0.75em;
+  height: 0.75em;
+  margin: 0 0.6em 0 0;
+  border: 1.5px solid currentColor;
+  vertical-align: -0.02em;
+}
+
+.prose .task-list-item input:checked {
+  background: currentColor;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.25rem;
+  border-left: 1.5px solid var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.3vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.prose blockquote > * {
+  margin: 0;
+}
+
+.prose blockquote > * + * {
+  margin-top: 0.6em;
+}
+
+.prose hr {
+  height: 1.5px;
+  margin-block: 3em;
+  border: 0;
+  background: var(--rule);
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: var(--surface);
+}
+
+.prose figure {
+  margin-inline: 0;
+}
+
+.prose .figure {
+  margin-block: 2.2em;
+}
+
+.prose figcaption {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* GitHub-style positioning: align="left|right" floats, align="center" centres. */
+.prose .media-right {
+  float: right;
+  max-width: 48%;
+  margin: 0.35em 0 1em 2rem;
+}
+
+.prose .media-left {
+  float: left;
+  max-width: 48%;
+  margin: 0.35em 2rem 1em 0;
+}
+
+.prose .media-center,
+.prose .media-center img,
+.prose .text-center img {
+  margin-inline: auto;
+}
+
+.prose .media-center figcaption {
+  text-align: center;
+}
+
+.prose .text-center {
+  text-align: center;
+}
+
+.prose .text-right {
+  text-align: right;
+}
+
+.prose .text-right img {
+  margin-left: auto;
+}
+
+.prose .gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter);
+  align-items: flex-start;
+}
+
+.prose .gallery.text-center {
+  justify-content: center;
+}
+
+.prose .gallery img {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.prose .table {
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.prose th {
+  padding: 0 1rem 8px 0;
+  border-bottom: 1.5px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.prose td {
+  padding: 10px 1rem 10px 0;
+  border-bottom: 1.5px solid var(--rule);
+  vertical-align: top;
+}
+
+.prose td code {
+  white-space: nowrap;
+}
+
+.prose details {
+  border-block: 1.5px solid var(--rule);
+  padding-block: 0.8rem;
+}
+
+.prose summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.prose .code {
+  margin-block: 2em;
+  background: var(--surface);
+}
+
+.prose .code + .code,
+.prose p + .code {
+  margin-top: 1.15em;
+}
+
+.code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-bottom: 1.5px solid var(--bg);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.code__copy {
+  margin: -0.5rem;
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.code__copy:hover {
+  color: var(--ink);
+}
+
+.prose pre {
+  margin: 0;
+  padding: 1rem 1rem 1.2rem;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  letter-spacing: 0;
+  tab-size: 2;
+}
+
+.prose pre code {
+  font: inherit;
+}
+
+.prose .footnotes {
+  margin-top: 4em;
+  padding-top: 1.2em;
+  border-top: 1.5px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.prose [data-footnote-ref] {
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 0.75em;
+}
+
+@media (width <= 760px) {
+  .prose {
+    grid-column: 1;
+    font-size: 1.0625rem;
+  }
+  .prose .media-left,
+  .prose .media-right {
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 2em 0;
+  }
+  .prose .media-left img,
+  .prose .media-right img {
+    width: 100%;
+  }
+}

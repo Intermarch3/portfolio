@@ -1,0 +1,314 @@
+/* Hero: intro, pixel trail, suns and live notes (see HeroMotion.tsx). */
+
+/* ------------------------------------------------------------------- hero */
+
+.hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: 100%;
+  align-items: center;
+  height: 100svh;
+  padding: 0 var(--gutter) 10svh;
+  overflow: hidden;
+  background: var(--bg);
+  text-transform: uppercase;
+}
+
+.hero__nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--gutter);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.hero__links {
+  display: flex;
+  gap: 1.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__links a {
+  text-decoration: none;
+}
+
+.hero__links a:hover .line__inner {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+/* Pointer trail: square cells flash white through a difference blend. */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  grid-template-columns: repeat(20, 1fr);
+  grid-auto-rows: calc(100vw / 20);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (width >= 800px) {
+  .hero__grid {
+    display: grid;
+  }
+}
+
+.hero__grid > div.is-lit {
+  animation: grid-flash 0.3s steps(1, end);
+}
+
+@keyframes grid-flash {
+  0%,
+  100% {
+    background: #fff;
+  }
+}
+
+.hero__center {
+  position: relative;
+  grid-area: 1 / 2;
+  display: grid;
+  place-items: center;
+  width: min(49vw, 58rem);
+  height: min(64vh, 40rem);
+  padding: 2rem;
+}
+
+.hero__title {
+  position: relative;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 3.5vw, 5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hero__name .line__inner {
+  transform: translateY(175%);
+}
+
+.hero__name {
+  width: max-content;
+  margin: auto;
+  padding: 0.4em 0.2em 0.275em;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.hero__rest {
+  padding-top: 0.04em;
+  padding-bottom: 0.25em;
+}
+
+.script {
+  font-family: var(--script);
+  font-size: 1.22em;
+  line-height: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The pixel face is only used when PP Mondwest is installed (see src/lib/pp-fonts.ts). */
+.pixel {
+  line-height: 0;
+}
+
+.has-pp-mondwest .pixel {
+  font-family: "PP Mondwest", monospace;
+  font-size: 1.275em;
+  letter-spacing: 0;
+  text-box: trim-both cap alphabetic;
+}
+
+.pixel-glyph {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  fill: currentColor;
+  vertical-align: -0.02em;
+}
+
+.pixel--ornaments {
+  display: inline-flex;
+  gap: 0.08em;
+  margin-left: 0.12em;
+}
+
+.pixel--ornaments .pixel-glyph {
+  width: 0.56em;
+  height: 0.56em;
+}
+
+/* Suns: buttons that switch the theme and turn on hover. */
+.sun {
+  display: inline-block;
+  margin: -0.45em -0.05em;
+  padding: 0.45em 0.05em;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 0;
+  cursor: pointer;
+  transition: rotate 1.2s var(--ease-in-out);
+}
+
+.sun .pixel-glyph {
+  width: 0.78em;
+  height: 0.78em;
+  vertical-align: 0.02em;
+}
+
+.has-pp-mondwest .sun .pixel-glyph {
+  width: 0.62em;
+  height: 0.62em;
+}
+
+.sun__ring,
+.sun--b .sun__filled {
+  display: none;
+}
+
+.sun--b .sun__ring {
+  display: inline-block;
+}
+
+:root[data-theme="dark"] .sun--a .sun__filled,
+:root[data-theme="dark"] .sun--b .sun__ring {
+  display: none;
+}
+
+:root[data-theme="dark"] .sun--a .sun__ring,
+:root[data-theme="dark"] .sun--b .sun__filled {
+  display: inline-block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sun--a .sun__filled,
+  :root:not([data-theme="light"]) .sun--b .sun__ring {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .sun--a .sun__ring,
+  :root:not([data-theme="light"]) .sun--b .sun__filled {
+    display: inline-block;
+  }
+}
+
+/* Colophon notes left and right of the title. */
+.hero__meta {
+  grid-row: 1;
+  justify-self: center;
+  display: grid;
+  row-gap: 0.3em;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  will-change: transform;
+}
+
+.hero__meta--left {
+  grid-column: 1;
+}
+
+.hero__meta--right {
+  grid-column: 3;
+}
+
+.hero__meta .line {
+  margin: -0.2em 0;
+  padding: 0.2em 0;
+}
+
+.hero.is-intro .hero__name {
+  position: absolute;
+  inset: 0;
+  width: max-content;
+  height: max-content;
+  margin: auto;
+  font-size: 2.1rem;
+}
+
+.hero.is-intro .hero__meta {
+  position: absolute;
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+  grid-area: auto;
+}
+
+.hero.is-done .line__inner {
+  transform: none;
+  transition: none;
+}
+
+.ticker {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticker__slot {
+  display: inline-grid;
+  overflow: hidden;
+}
+
+.ticker__slot > span {
+  grid-area: 1 / 1;
+  display: block;
+  white-space: pre;
+}
+
+@media (width <= 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    padding: var(--gutter);
+  }
+  .hero__center {
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    padding: 3rem 0.75rem;
+  }
+  .hero__title {
+    font-size: clamp(1.5rem, 7.4vw, 2.4rem);
+  }
+  .hero__meta {
+    grid-area: 2 / 1;
+    font-size: 0.75rem;
+  }
+  .hero__meta--left {
+    justify-self: start;
+  }
+  .hero__meta--right {
+    justify-self: end;
+    text-align: right;
+  }
+  .hero.is-intro .hero__name {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun {
+    transition: none !important;
+  }
+}
