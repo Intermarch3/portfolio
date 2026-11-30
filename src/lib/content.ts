@@ -92,7 +92,7 @@ export const experience: Ledger = {
     {
       cells: ["Cryptio", "Blockchain Data Engineer", "Rust, indexing, gRPC", "2026"],
       description:
-        "Implemented Rust integrations for Tempo, Concordium, Radix and many more deployed in production. Also worked on RPC call optimisation and shared EVM parsing lib.",
+        "Implemented Rust integrations for Tempo, Concordium, Radix and many more deployed in production. Also worked on RPC call optimization and shared EVM parsing lib.",
       details: "Internship, March to July 2026.",
       links: [{ label: "cryptio.co", href: "https://cryptio.co/" }],
       preview: "/folio/cryptio.webp",
