@@ -22,7 +22,7 @@ import { renderMarkdown, type Heading } from "./markdown";
 const ROOT = path.join(process.cwd(), "public", "blog");
 const README = /^(readme|index)\.md$/i;
 const FRONT_MATTER = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
-const WORDS_PER_MINUTE = 220;
+const WORDS_PER_MINUTE = 200;
 
 export type PostMeta = {
   slug: string;
