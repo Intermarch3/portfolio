@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { type Cleanup, listen } from "@/lib/motion";
+import { type Cleanup, listen, prefersReducedMotion } from "@/lib/motion";
 
 /**
  * Behaviour for every [data-ledger] list on the page:
@@ -53,8 +53,53 @@ function revealOnScroll(): Cleanup {
   };
 }
 
+// Matches the open/close transition of .item__body (0.5s), with a little slack.
+const FOLLOW_MS = 600;
+const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
+
+/**
+ * Phones: glides an opening row to `targetTop` while the row above it
+ * collapses. Every frame the scroll absorbs the height change, so the row
+ * moves once, smoothly, instead of jumping and being corrected afterwards.
+ * Touching or scrolling stops it.
+ */
+function followRow(row: HTMLElement, targetTop: number): Cleanup {
+  const startTop = row.getBoundingClientRect().top;
+  const scrollBy = (delta: number) => {
+    const y = window.scrollY + delta;
+    if (window.lenis) window.lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo(0, y);
+  };
+  if (prefersReducedMotion()) {
+    // No transition to follow: the layout is already final.
+    scrollBy(row.getBoundingClientRect().top - targetTop);
+    return () => {};
+  }
+
+  const start = performance.now();
+  let frame = 0;
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / FOLLOW_MS);
+    const wanted = startTop + (targetTop - startTop) * easeOutCubic(t);
+    const delta = row.getBoundingClientRect().top - wanted;
+    if (Math.abs(delta) > 0.5) scrollBy(delta);
+    frame = t < 1 ? requestAnimationFrame(step) : 0;
+    if (!frame) stop();
+  };
+  const offs = (["wheel", "touchstart", "keydown"] as const).map((type) =>
+    listen(window, type, () => stop(), { passive: true, once: true }),
+  );
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    offs.forEach((off) => off());
+  };
+  frame = requestAnimationFrame(step);
+  return stop;
+}
+
 function setupAccordion(items: HTMLElement[]): Cleanup {
   let open: HTMLElement | null = null;
+  let stopFollowing: Cleanup = () => {};
 
   const setOpen = (item: HTMLElement, value: boolean) => {
     const body = item.querySelector<HTMLElement>("[data-body]")!;
@@ -70,13 +115,10 @@ function setupAccordion(items: HTMLElement[]): Cleanup {
     open = opening ? item : null;
     if (!opening) return;
     setOpen(item, true);
-    // On phones the opened row can end up above the fold once the previous one closes.
+    // Phones only: bring the opened row to the top of the screen.
     if (window.innerWidth < 800) {
-      window.setTimeout(() => {
-        const top = item.getBoundingClientRect().top + window.scrollY - 24;
-        if (window.lenis) window.lenis.scrollTo(top);
-        else window.scrollTo({ top, behavior: "smooth" });
-      }, 500);
+      stopFollowing();
+      stopFollowing = followRow(item.querySelector<HTMLElement>("[data-row]")!, 24);
     }
   };
 
@@ -84,7 +126,10 @@ function setupAccordion(items: HTMLElement[]): Cleanup {
   const offs = items
     .filter((item) => item.querySelector("[data-body]"))
     .map((item) => listen(item.querySelector<HTMLElement>("[data-row]")!, "click", () => toggle(item)));
-  return () => offs.forEach((off) => off());
+  return () => {
+    stopFollowing();
+    offs.forEach((off) => off());
+  };
 }
 
 function setupDirectionalHover(item: HTMLElement): Cleanup {
