@@ -1,4 +1,6 @@
 import { contact } from "@/lib/content";
+import { MadeWith } from "./MadeWith";
+import { Pixel } from "./Pixel";
 
 export function Contact() {
   return (
@@ -35,7 +37,9 @@ export function Contact() {
                 </span>
                 <span className="cell ledger__spacer" aria-hidden="true" />
                 <span className="cell cell--end" style={{ "--i": 2 } as React.CSSProperties} aria-hidden="true">
-                  <span className="cell__text">↗</span>
+                  <span className="cell__text">
+                    <Pixel glyph="arrow" className="link-arrow" />
+                  </span>
                 </span>
               </a>
             </div>
@@ -44,7 +48,7 @@ export function Contact() {
       </section>
       <footer className="colophon" data-reveal>
         <span>© 2026 Lucas Leclerc</span>
-        <span className="colophon__mid">Set in Editorial New, Neue Montreal &amp; Supply Mono</span>
+        <MadeWith />
         <a href="#top">Back to top</a>
       </footer>
     </>

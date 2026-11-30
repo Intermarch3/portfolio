@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import type { Post } from "@/lib/blog";
 import { sections } from "@/lib/content";
+import { MadeWith } from "./MadeWith";
 import { PostMotion } from "./PostMotion";
 import { Sun } from "./Sun";
 
@@ -92,7 +93,7 @@ export function PostView({ post }: { post: Post }) {
         <Link href="/#blog" data-transition="back" data-return>
           Back to index
         </Link>
-        <span className="colophon__mid">© 2026 Lucas Leclerc</span>
+        <MadeWith />
         <a href="#top">Back to top</a>
       </footer>
 

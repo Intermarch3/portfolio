@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { Geist, Geist_Mono, Great_Vibes } from "next/font/google";
 import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
@@ -9,10 +10,10 @@ import "@/styles/post.css";
 import "@/styles/prose.css";
 import { PageTransition } from "@/components/PageTransition";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { THEME_KEY } from "@/lib/motion";
-import { ppFontFaces } from "@/lib/pp-fonts";
+import { site } from "@/lib/content";
+import { themeScript } from "@/lib/theme-script";
 
-// Free stand-ins, used until the Pangram Pangram files are dropped into public/fonts/pp/.
+// Serif titles, sans text, mono labels, and the script for the initials.
 const instrument = localFont({
   src: "../../public/fonts/instrument-serif-latin-400-normal.woff2",
   variable: "--font-instrument",
@@ -24,23 +25,43 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 const script = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--font-great-vibes", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Lucas Leclerc — Blockchain engineer",
-  description:
-    "Blockchain engineer focused on DeFi, protocol integrations, and onchain data. Selected work and experience.",
-  icons: { icon: "/icon.svg" },
+  metadataBase: site.url ? new URL(site.url) : undefined,
+  title: { default: site.title, template: `%s — ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  // The tab icons are rendered below so the theme script can switch them.
+  icons: { apple: "/favicon/favicon-light-180.png" },
+  openGraph: { type: "website", siteName: site.name, title: site.title, description: site.description, locale: "en_GB" },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
 };
 
-// Applies the saved theme before first paint, so a dark visit never flashes light.
-const themeBoot = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const pp = ppFontFaces();
-  const classes = [instrument, geist, geistMono, script].map((f) => f.variable).concat(pp.classes).join(" ");
+  const classes = [instrument, geist, geistMono, script].map((f) => f.variable).join(" ");
   return (
     <html lang="en" className={classes} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
-        {pp.css && <style dangerouslySetInnerHTML={{ __html: pp.css }} />}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* themeScript rewrites `media` to follow the site's theme switch */}
+        {(["light", "dark"] as const).map((theme) => (
+          <Fragment key={theme}>
+            <link
+              rel="icon"
+              href={`/favicon/favicon-${theme}.ico`}
+              sizes="32x32"
+              media={`(prefers-color-scheme: ${theme})`}
+              data-favicon={theme}
+              suppressHydrationWarning
+            />
+            <link
+              rel="icon"
+              href={`/favicon/favicon-${theme}.svg`}
+              type="image/svg+xml"
+              media={`(prefers-color-scheme: ${theme})`}
+              data-favicon={theme}
+              suppressHydrationWarning
+            />
+          </Fragment>
+        ))}
       </head>
       <body>
         <SmoothScroll />

@@ -43,7 +43,7 @@ export function Hero() {
               <Sun variant="b" />
             </span>
           </Line>
-          <Line className="hero__rest">Based in Paris</Line>
+          <Line className="hero__rest">Based in France</Line>
           <Line className="hero__rest">
             Folio©2026
             <span className="pixel pixel--ornaments" aria-hidden="true">

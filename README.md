@@ -50,9 +50,10 @@ title (`![alt](./shot.webp "Caption")`), and `align="left|right|center"` on
 build time; ```` ```ts title="file.ts" ```` shows a file name. H1–H3 headings
 make up the post's contents list.
 
-## Fonts
+## Sharing
 
-The design is set in Pangram Pangram typefaces (Editorial New, Neue Montreal,
-Supply Mono, Mondwest), which are licensed and not committed. Drop the font
-files into `public/fonts/pp/` (git-ignored) and they are picked up at build
-time. Without them the site falls back to Instrument Serif, Geist and Geist Mono.
+Social previews (Open Graph / X cards) are generated at build time in the
+site's style: `src/app/opengraph-image.tsx` for the home page and
+`src/app/blog/[slug]/opengraph-image.tsx` for each post. Set `SITE_URL` (for
+example `SITE_URL=https://example.com`) when building for production so the
+preview links are absolute; on Vercel the production URL is used by default.

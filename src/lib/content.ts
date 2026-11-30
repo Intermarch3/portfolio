@@ -1,4 +1,13 @@
-/** Portfolio content: the lists on the home page. */
+/** Portfolio content: site details and the lists on the home page. */
+
+export const site = {
+  name: "Lucas Leclerc",
+  title: "Lucas Leclerc — Blockchain & DeFi engineer",
+  description:
+    "Blockchain engineer focused on DeFi, protocol integrations and onchain data. Selected work, experience and notes.",
+  // Absolute URL of the deployed site, for social previews (set SITE_URL when deploying).
+  url: process.env.SITE_URL,
+};
 
 /** Home page sections, in page order (hero and post navigation). */
 export const sections = [

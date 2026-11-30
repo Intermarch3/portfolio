@@ -17,10 +17,11 @@
   text-transform: uppercase;
 }
 
+/* Under the pixel grid (z-index 3), so the flashing squares invert the links like the title. */
 .hero__nav {
   position: absolute;
   inset: 0 0 auto;
-  z-index: 4;
+  z-index: 2;
   display: flex;
   justify-content: flex-end;
   padding: var(--gutter);
@@ -124,16 +125,9 @@
   text-transform: none;
 }
 
-/* The pixel face is only used when PP Mondwest is installed (see src/lib/pp-fonts.ts). */
+/* Lines holding pixel glyphs keep the height of the text. */
 .pixel {
   line-height: 0;
-}
-
-.has-pp-mondwest .pixel {
-  font-family: "PP Mondwest", monospace;
-  font-size: 1.275em;
-  letter-spacing: 0;
-  text-box: trim-both cap alphabetic;
 }
 
 .pixel-glyph {
@@ -173,11 +167,6 @@
   width: 0.78em;
   height: 0.78em;
   vertical-align: 0.02em;
-}
-
-.has-pp-mondwest .sun .pixel-glyph {
-  width: 0.62em;
-  height: 0.62em;
 }
 
 .sun__ring,

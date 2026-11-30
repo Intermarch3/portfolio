@@ -34,18 +34,23 @@ function loadImages(root: Element) {
 }
 
 function revealOnScroll(): Cleanup {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("is-in");
-        observer.unobserve(entry.target);
-      }
-    },
-    { rootMargin: "0px 0px -10% 0px" },
-  );
-  document.querySelectorAll("[data-item], .ledger__head, [data-reveal]").forEach((el) => observer.observe(el));
-  return () => observer.disconnect();
+  const onEnter: IntersectionObserverCallback = (entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-in");
+      observer.unobserve(entry.target);
+    }
+  };
+  // Rows wait until they are a little way into the screen…
+  const rows = new IntersectionObserver(onEnter, { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll("[data-item], .ledger__head").forEach((el) => rows.observe(el));
+  // …but the footer sits at the very bottom of the page, so it appears as soon as it shows.
+  const footer = new IntersectionObserver(onEnter);
+  document.querySelectorAll("[data-reveal]").forEach((el) => footer.observe(el));
+  return () => {
+    rows.disconnect();
+    footer.disconnect();
+  };
 }
 
 function setupAccordion(items: HTMLElement[]): Cleanup {
@@ -129,32 +134,36 @@ function setupPreview(ledger: HTMLElement, items: HTMLElement[]): Cleanup {
     if (!frame) frame = requestAnimationFrame(step);
   };
 
+  const show = (index: number, event: MouseEvent) => {
+    if (!loaded) {
+      loadImages(preview);
+      loaded = true;
+    }
+    if (!visible) {
+      position.x = target.x = event.clientX;
+      position.y = target.y = event.clientY;
+    }
+    visible = true;
+    track.style.transform = `translateY(${-index * 100}%)`;
+    preview.classList.add("is-visible");
+  };
+  const hide = () => {
+    visible = false;
+    preview.classList.remove("is-visible");
+  };
+
+  // Only closed rows show it: over an opened item it would cover the text being read.
   const offs = [
     listen(rows, "mousemove", (event) => {
       target.x = event.clientX;
       target.y = event.clientY;
+      const row = (event.target as Element).closest("[data-row]");
+      const index = row ? items.findIndex((item) => item.contains(row)) : -1;
+      if (index >= 0 && !items[index].classList.contains("is-open")) show(index, event);
+      else hide();
       run();
     }),
-    listen(rows, "mouseleave", () => {
-      visible = false;
-      preview.classList.remove("is-visible");
-    }),
-    ...items.map((item, index) =>
-      listen(item.querySelector<HTMLElement>("[data-row]")!, "mouseenter", (event) => {
-        if (!loaded) {
-          loadImages(preview);
-          loaded = true;
-        }
-        if (!visible) {
-          position.x = target.x = event.clientX;
-          position.y = target.y = event.clientY;
-        }
-        visible = true;
-        track.style.transform = `translateY(${-index * 100}%)`;
-        preview.classList.add("is-visible");
-        run();
-      }),
-    ),
+    listen(rows, "mouseleave", hide),
   ];
   return () => {
     offs.forEach((off) => off());

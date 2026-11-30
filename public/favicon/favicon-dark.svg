@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224">
+  <rect class="tile" x=".5" y=".5" width="223" height="223" rx="26.5" fill="#121212" stroke="none"/>
+  <g class="ink" fill="#F2F2F2">
+    <path transform="translate(36 34)" d="M 0 0 L 49 0 L 49 6 C 36 8 33 14 33 30 L 33 134 C 33 144 37 147 44 147 C 59 147 64 130 66 114 L 72 114 L 70 154 L 0 154 L 0 148 C 14 145 16 139 16 124 L 16 30 C 16 14 14 8 0 6 Z"/>
+    <path transform="translate(114 34)" d="M 0 0 L 49 0 L 49 6 C 36 8 33 14 33 30 L 33 134 C 33 144 37 147 44 147 C 59 147 64 130 66 114 L 72 114 L 70 154 L 0 154 L 0 148 C 14 145 16 139 16 124 L 16 30 C 16 14 14 8 0 6 Z"/>
+  </g>
+</svg>
