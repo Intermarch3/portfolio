@@ -61,7 +61,7 @@ abstract contract BaseConditionalOrder is IConditionalOrderGenerator {
 
 This is the part you write yourself, so you can build any condition you can imagine. I'll show you the PolySwap handler later on.
 
-`verify` is already written for you in `BaseConditionalOrder`: it calls `getTradeableOrder` and checks that the order being settled is exactly the one it returns. You'll see why it matters below.
+`verify` is already written for you in `BaseConditionalOrder`: it calls `getTradeableOrder` and checks that the order being settled is exactly the one it returns (more on that in the Safe part).
 
 ### The watch tower
 
@@ -75,28 +75,28 @@ Remember the revert error? It tells the watch tower what to do next:
 - `PollTryAtBlock` or `PollTryAtEpoch`: come back at a given block or time;
 - `OrderNotValid` or `PollNever`: drop the order and stop trying.
 
-Once the condition is met, the watch tower posts the order to the order book itself. It gets it from `ComposableCoW.getTradeableOrderWithSignature()`, which returns the order and a "signature" that isn't a real one: it holds the conditional order's parameters. No new signature from you: your wallet checks the order on-chain, as you'll see below.
+Once the condition is met, the watch tower posts the order to the order book itself. It gets it from `ComposableCoW.getTradeableOrderWithSignature()`, which returns the order and a "signature" that isn't a real one: it holds the conditional order's parameters. So you don't have to sign anything new, your wallet checks the order on-chain (that's the next part).
 
 ### Why it needs a Safe
 
-Last question: how can the swap execute without a transaction coming from your wallet?
+Final step: how can the swap execute without a transaction coming from your wallet?
 
 I've hidden a detail until now. When we built the beta, only Safe wallets worked with conditional orders (more precisely, smart contract wallets: a Safe through its `ExtensibleFallbackHandler`, or any contract that inherits ComposableCoW's `ERC1271Forwarder`). That's not the case anymore, and I'll explain the flow with a regular (EOA) wallet in a future post. Stay tuned!
 
 Why only Safe wallets? Because the wallet needs a programmatic way to approve the swap when it executes, without a new signature from the user.
 
-Here is what happens when the swap executes:
+Here is a little schema to explain it:
 
 <img src="./conditional-order.png" align="right" width="300" alt="The settlement contract calls the Safe, which calls the ExtensibleFallbackHandler, then ComposableCoW, then the conditional handler that checks the condition">
 
 1. The solver calls the settlement contract.
 2. The settlement contract asks the Safe whether the order's signature is valid (`isValidSignature()`, from the ERC-1271 standard).
-3. The Safe doesn't answer itself: the call goes to its fallback handler, the `ExtensibleFallbackHandler` (EFH).
+3. The Safe passes the call to its fallback handler, the `ExtensibleFallbackHandler` (EFH).
 4. The EFH sees that the order comes from CoW Protocol, and forwards the check to the contract registered for it: `ComposableCoW` (`isValidSafeSignature()`).
 5. `ComposableCoW` checks that the Safe really registered this conditional order, then calls the handler's `verify()`.
 6. `verify()` calls `getTradeableOrder()` again and checks that the order being settled is exactly the one it returns. If the condition isn't met anymore, or the order is different, it reverts and the settlement fails.
 
-That's also why a handler can return different orders over time. In PolySwap it's always the same order, but a TWAP order, for example, returns only one part of the total amount at each step, and each part is checked the same way.
+We don't do it in PolySwap, but a handler can return a different order each time. For example, a TWAP handler returns an order for only a part of the total amount, and each part is checked the same way.
 
 So for conditional orders to work, your Safe needs two settings:
 
@@ -113,11 +113,11 @@ Now let's quickly look at how Polymarket works.
 
 Polymarket is a prediction market: people buy *Yes* or *No* shares on a specific question. A share's price is between $0 and $1, and the Yes and No prices always add up to about $1. When people buy Yes, the Yes price goes up and the No price goes down. So if everyone thinks the answer is Yes and buys Yes shares, the Yes price gets closer to $1.
 
-That's why you can read the price as a probability: a Yes share at $0.75 means the market gives Yes a 75% chance!
+So you can read the price as a probability: a Yes share at $0.75 means the market gives Yes a 75% chance!
 
 When the question is resolved, each share of the winning side is worth $1 and each share of the losing side is worth $0. Your profit is the difference between $1 and the price you paid.
 
-The answer is decided by an oracle, [UMA](https://uma.xyz/). It's a really interesting thing to discover, so I encourage you to take a look. It's actually what I rebuilt for gno.land (an optimistic oracle)! I may write a post about it.
+The answer is decided by an oracle, [UMA](https://uma.xyz/). It's a really interesting thing to discover, so I encourage you to take a look. It's exactly what I rebuilt for gno.land (an optimistic oracle)! I may write a post about it.
 
 As you can see, the UMA oracle is on-chain, because Polymarket is only partly on-chain:
 
@@ -195,13 +195,13 @@ So now the threshold counts as reached as soon as 10% of the tokens we're willin
 
 ### The choices we made
 
-To keep the UX as simple and smooth as possible, asking users to create the limit order with their own wallet was a no-go: they would need a specific token on Polygon, place the limit order themselves, and give us the order ID.
+To make the UX as easy and smooth as possible, we couldn't ask users to create the limit order with their own wallet. That would be a very bad UX: they would need a specific token on Polygon, place the limit order themselves, and give us the order ID.
 
 So we place the limit order ourselves. It stays pretty safe for the user: in the worst case, the limit order is cancelled and their swap never executes. And since it's a limit order, we don't need the funds until it's matched, so we can handle a lot of orders at the same time with only $5 in the wallet. We just need to sell the shares as fast as possible once the order is matched, to lose as little money as possible.
 
 ### Putting it all together
 
-Here is the life of a PolySwap order, from start to finish:
+Here is the full life of a PolySwap order:
 
 1. You choose a market, an outcome, a threshold and the swap you want.
 2. We prepare the trigger limit order at your threshold price, and your Safe registers the conditional order on `ComposableCoW`, pointing to the PolySwap handler and to that limit order.
